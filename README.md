@@ -2,7 +2,7 @@
 
 **划词即问，随时追问。** 在 Chrome 网页中选中文字，速问会结合标题、章节和前后文解释它在这里的含义。你可以直接追问，也可以换一个模型继续聊。
 
-[安装与使用](docs/guide.md) · [隐私与数据流向](PRIVACY.md) · [更新记录](CHANGELOG.md)
+[下载 ZIP](https://github.com/KDPIG39/fastask-chrome/archive/refs/heads/main.zip) · [版本发布](https://github.com/KDPIG39/fastask-chrome/releases) · [安装与使用](docs/guide.md) · [隐私与数据流向](PRIVACY.md) · [更新记录](CHANGELOG.md)
 
 ![在同一篇文章中解释上下文窗口，并从 DeepSeek 切换到 Qwen](docs/preview.png)
 
@@ -10,7 +10,7 @@
 
 ## 先试一次
 
-下载仓库并解压，用 Chrome 打开 `extension/demo.html`。点击「帮我选中关键词」和「AI 查询」，分别看看 AI 文章和航天文章中的「窗口」是什么意思。这两篇试读使用预设回答，不需要密钥。
+点击上方「下载 ZIP」并解压。进入解压后的项目目录，用 Chrome 打开 `extension/demo.html`。点击「帮我选中关键词」和「AI 查询」，分别看看 AI 文章和航天文章中的「窗口」是什么意思。这两篇试读使用预设回答，不需要密钥。
 
 ## 在自己的网页上用
 
@@ -40,4 +40,6 @@ node --test tests/*.test.cjs
 
 测试使用模拟响应，覆盖模型请求、上下文边界、联网来源和汇率换算。测试后在扩展管理页点击重新加载，再刷新文章。
 
-第三方图标及其许可见 [NOTICE.txt](extension/NOTICE.txt)。
+## 开源许可
+
+速问 FastAsk 采用 [MIT 许可证](LICENSE)。第三方图标及其许可见 [NOTICE.txt](extension/NOTICE.txt)。
