@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>速问 FastAsk · 管理模型</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/tab-blue-32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#232429;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(900px,94%);margin:4vh auto}header,nav,.logo,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 8px 22px}.logo{font-size:20px;font-weight:500}.logo small{color:#858893;font-size:12px}
+a{color:#096ad7;text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:278px minmax(0,1fr);gap:36px;background:white;border-radius:25px;box-shadow:0 10px 42px #1b31520b;padding:30px}
+h1,h2{font-weight:500;font-size:20px;line-height:1.5;margin:0}p,small{color:#727680;margin:0;line-height:1.65}
+label{font-weight:500;display:block;margin:14px 0 5px}
+select,input,button{font:inherit;color:inherit;outline-offset:3px;accent-color:#1279ed}
+select,input:not([type=checkbox]){background:#f6f7f9;border:1px solid transparent;border-radius:12px;padding:9px 12px;width:100%}
+select:focus,input:focus{outline:2px solid #86baf8}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+#endpoint{display:block;margin-top:4px;overflow-wrap:anywhere;font-size:12px}
+.check{display:flex;align-items:center;font-size:13px;gap:8px;margin:12px 0 2px;color:#40434a;font-weight:400}
+input[type=checkbox]{margin:0;width:15px;height:15px}
+button{border-radius:20px;background:#f3f4f7;border:none;padding:9px 16px;cursor:pointer;color:#252833;white-space:nowrap}
+button:hover{background:#e9ebef}button.primary{background:#147af3;color:white}button.primary:hover{background:#0f65cb}button:disabled{opacity:.65;cursor:wait}
+nav{margin:21px 0 4px;flex-wrap:wrap}nav div{display:flex;gap:8px;flex-wrap:wrap}#clear{background:none;color:#ae4042;padding:6px;font-size:13px}
+#status{display:block;color:#0a64cb;margin-top:12px}#status:empty{display:none}#status.bad{color:#994929}
+footer,#tip,#empty{font-size:13px;color:#727680;margin:18px 5px}#add{color:#126bce;font-size:13px;padding:5px 12px}
+#list{display:grid;gap:6px;margin-top:20px}
+.profile{background:transparent;border-radius:16px;text-align:left;display:flex;flex-direction:column;min-width:0;width:100%;padding:12px 14px;gap:2px;white-space:normal;overflow-wrap:anywhere}
+.profile[aria-pressed=true]{background:#eff5ff;color:#075dbd}.profile strong{font-weight:500;font-size:15px}
+#tip{padding-top:16px;border-top:1px solid #efeff2}
+@media(max-width:760px){.grid{grid-template-columns:100%;padding:20px;gap:16px}#list{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}header{flex-wrap:wrap}#tip{margin-bottom:0}}
+</style>
+<main>
+<header><div class="logo"><img width="32" src="icons/48.png" alt="">速问 FastAsk <small>v0.5.0</small></div><div><a href="demo.html" target="_blank">离线试读 ↗</a>　<a href="demo.html?live" target="_blank">用模型试读 ↗</a></div></header>
+<div class="grid">
+<aside>
+<div class="bar"><h1>我的模型</h1><button id="add" type="button">添加模型</button></div>
+<div id="list"></div><p id="empty">保存第一个模型后，即可在网页中划词查询。</p>
+<p id="tip"></p>
+</aside>
+<form id="config"><fieldset>
+<h2 id="formTitle">添加模型</h2>
+<label for="provider">模型服务</label>
+<select id="provider"><option value="deepseek">DeepSeek</option><option value="qwen">通义千问 · 百炼（北京）</option><option value="local">本机 Ollama</option></select>
+<small id="endpoint"></small>
+<label for="model">模型名称</label><input id="model" maxlength="100" autocomplete="off" required>
+<div id="cloud">
+<label for="key">API Key</label>
+<input id="key" type="password" placeholder="粘贴对应服务的 API Key" autocomplete="off" spellcheck="false">
+<label class="check"><input id="persist" type="checkbox">在这台电脑上记住密钥（本地明文保存）</label>
+<small>默认仅保留至本次浏览器会话结束。请勿在公用电脑上勾选。</small>
+<label for="web">追问默认模式</label>
+<select id="web"><option value="auto">自动联网 · 按需搜索</option><option value="prefer">联网优先 · 先查证再回答</option><option value="off">关闭联网 · 不搜索也不查汇率</option></select>
+<small>关闭联网仍会调用云端模型。可在浮窗里单独切换。</small>
+</div>
+<label class="check"><input id="fx" type="checkbox">追问换算时查询在线汇率</label>
+<small>仅向 AwesomeAPI 或 Frankfurter 发送币种代码。报价可能延迟。</small>
+<label class="check"><input id="default" type="checkbox">设为默认阅读模型</label>
+<nav><div><button class="primary" type="submit">保存设置</button><button type="button" id="test">保存并测试</button></div><button type="button" id="clear" hidden>移除模型</button></nav>
+<output id="status" role="status"></output></fieldset>
+</form></div>
+<footer>安装后请刷新已打开的文章。测试仅发送一句连接检查。模型查询会发送标题、章节、选区、附近正文和本轮对话。插件不保存阅读历史。云端查询和联网搜索可能产生费用。</footer>
+</main>
+<script src="providers.js"></script><script src="options.js"></script>
+</html>

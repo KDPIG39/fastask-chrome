@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>速问 FastAsk · 同词异义试读</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/tab-blue-32.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#26282e;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;border-bottom:1px solid #e7e8eb}
+.logo{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:650;letter-spacing:1px;color:#1f2229}
+header small{color:#727680;font-size:13px}
+main{margin:clamp(35px,8vh,92px) auto 40px;width:min(1060px,90vw);display:grid;grid-template-columns:minmax(0,680px) 260px;gap:8%;justify-content:center}
+nav{display:flex;gap:28px;border-bottom:1px solid #e1e4eb;margin-bottom:34px}
+button{font:inherit;cursor:pointer;color:#777c85;border:0;border-bottom:2px solid transparent;padding:0 0 12px;background:none}
+button[aria-pressed=true]{color:#1f2229;font-weight:600;border-color:#1f2229}
+h1{font:650 clamp(29px,3vw,40px)/1.45 "Songti SC","STSong",serif;letter-spacing:-.5px;margin:0 0 22px}
+article p{font:18px/2.05 "Songti SC","STSong","Noto Serif CJK SC",serif;margin:0 0 18px}
+mark{cursor:text;color:inherit;background:linear-gradient(transparent 36%,#dceaff 36%);border-radius:2px}
+::selection{color:#1e2a44;background:#c3dafc}
+aside{padding-top:9px}
+figure{height:155px;margin:0;background:#edf2fc;border-radius:16px;overflow:hidden}
+figure svg{width:100%;height:100%}
+h2{font-size:18px;margin:22px 0 9px}
+aside p{font-size:14px;line-height:1.9;color:#535862;margin:0 0 15px}
+aside button{padding:9px 16px;border-radius:22px;background:#1b6ff0;color:white;font-size:14px;border:0}
+aside button:hover{background:#135fda}
+footer{color:#767b85;font-size:12px;margin-top:22px;padding-top:16px;border-top:1px solid #e7e8eb}
+@media(max-width:860px){main{display:flex;flex-direction:column;gap:10px}aside{order:-1;padding:0 0 20px}figure,footer{display:none}h2{margin-top:0}aside p{margin-bottom:10px}header small{font-size:11px}article p{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg width="35" height="35" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1974f3"/><path d="M8 12L16 13L22 17V38L16 34L8 33Z" fill="#ffffff"/><path d="M26 17L29 15L34 22L40 20V33L32 34L26 38Z" fill="#deebff"/><path d="M35 4L37 10L43 12L37 14L35 20L33 14L27 12L33 10Z" fill="#ffffff"/></svg>速问 FastAsk</div>
+<small>离线试读　/　示例模型与预设回答</small>
+</header>
+<main>
+<div>
+<nav aria-label="切换试读文章"><button aria-pressed="true">01　人工智能</button><button aria-pressed="false">02　航天探索</button></nav>
+<article>
+<h1>为什么聊得越久，AI 越容易忘事？</h1>
+<p>你让一个语言模型帮忙修改长篇小说。第一章里，主角是个左撇子。等你们聊到第十章，模型却让他用右手写下了一封信。</p>
+<p>这时，先别急着怪它记性差。每次生成回答，模型都只能看到一定数量的文本。对话越来越长，开头的设定就可能被挤出<mark>上下文窗口</mark>。即使你还能向上滚动，找到最早的那句话，模型这次也未必能读到它。</p>
+<p>有个简单的办法。每写完一章，就把重要的人物设定整理成一张短卡片。写下一章之前，先把卡片放回对话里，让模型重新看到这些细节。</p>
+</article>
+<article hidden>
+<h1>火箭为什么要等到明天再飞？</h1>
+<p>发射场上空已经放晴，火箭也通过了检查。倒计时却停了下来。指挥大厅里传来消息，今天的发射任务取消，明天再试。</p>
+<p>这次任务要把货运飞船送到空间站。空间站一直在绕地球飞行，发射场也随着地球自转。只有在特定时段起飞，飞船才能按计划进入合适的轨道。错过了今天的<mark>窗口</mark>，就得等下一次机会。</p>
+<p>在这段等待里，工程师会重新计算轨道，核对天气和设备状态。到了新的发射时刻，飞船才有机会以预定的方式追上空间站。</p>
+</article>
+</div>
+<aside>
+<figure><svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+<circle cx="181" cy="43" r="24" fill="#f7cf75"/>
+<path d="M0 101Q43 62 102 102T260 75V160H0" fill="#cad9f6"/>
+<path d="M0 108Q56 138 129 99T260 101V160H0" fill="#9ab6ee"/>
+<path d="M0 128Q60 105 130 126T260 106V160H0" fill="#487dc9"/>
+<g transform="translate(54,26) rotate(-8 60 51)" stroke="#305da9" stroke-width="2" stroke-linejoin="round">
+<path d="M5 17Q36 13 61 32Q85 13 117 17V93Q91 89 61 107Q32 88 5 93Z" fill="#2d4e81"/>
+<path d="M10 10Q39 9 61 28Q85 9 112 10V87Q88 83 61 101Q33 83 10 87Z" fill="#fffdf5"/>
+<path d="M61 28V101M20 29Q35 28 50 39M20 42Q35 41 50 52M20 55Q35 54 50 65M20 68Q35 67 50 78M72 40Q87 29 101 29M72 53Q87 42 101 42M72 66Q87 55 101 55" fill="none" stroke-width="1.4"/>
+<path d="M88 15V49L95 42L101 45V11Z" fill="#f2c46d" stroke="none"/></g>
+<path d="M39 25Q39 40 24 40Q39 40 39 55Q39 40 54 40Q39 40 39 25Z" fill="#4075ce"/>
+</svg></figure>
+<h2>试试页内切换模型</h2>
+<p>选中标蓝的词，点击「AI 查询」。再点浮窗顶部的模型名称，切换后继续追问。</p>
+<button id="select">帮我选中关键词</button>
+<footer>可以追问「那它和长期记忆有什么区别？」。这里的两个模型仅供演示，实际使用时只显示已配置的模型。</footer>
+</aside>
+</main>
+<script src="demo.js"></script><script src="reader.js"></script>
+</body>
+</html>
